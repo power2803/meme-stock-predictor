@@ -1,0 +1,374 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: stocks
+    description: Meme stock analysis and prediction
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /stocks/search:
+    get:
+      operationId: searchStocks
+      tags: [stocks]
+      summary: Search/autocomplete stock tickers
+      description: Returns matching stock suggestions from Yahoo Finance for a query string
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of matching stocks
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/StockSuggestion"
+
+  /stocks/analyze/{ticker}:
+    get:
+      operationId: analyzeStock
+      tags: [stocks]
+      summary: Analyze a stock ticker using WSB sentiment
+      description: Returns sentiment analysis, prediction, price history, and evidence posts for a given ticker
+      parameters:
+        - name: ticker
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StockAnalysis"
+        "404":
+          description: Ticker not found
+
+  /stocks/trending:
+    get:
+      operationId: getTrendingStocks
+      tags: [stocks]
+      summary: Get trending/hot meme stocks from WSB
+      description: Returns top mentioned tickers with sentiment breakdown from the WSB dataset
+      responses:
+        "200":
+          description: List of trending stocks
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TrendingStock"
+
+  /stocks/preloaded:
+    get:
+      operationId: getPreloadedTickers
+      tags: [stocks]
+      summary: Get preloaded example tickers
+      description: Returns tickers from the snapshot dataset available for instant analysis
+      responses:
+        "200":
+          description: List of preloaded tickers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PreloadedTicker"
+
+  /stocks/sentiment-summary:
+    get:
+      operationId: getSentimentSummary
+      tags: [stocks]
+      summary: Overall WSB market sentiment summary
+      description: Aggregated sentiment counts across all WSB posts in the dataset
+      responses:
+        "200":
+          description: Sentiment summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SentimentSummary"
+
+components:
+  schemas:
+    StockSuggestion:
+      type: object
+      properties:
+        ticker:
+          type: string
+        name:
+          type: string
+        exchange:
+          type: ["string", "null"]
+        type:
+          type: ["string", "null"]
+      required:
+        - ticker
+        - name
+
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    PricePoint:
+      type: object
+      properties:
+        date:
+          type: string
+        open:
+          type: ["number", "null"]
+        high:
+          type: ["number", "null"]
+        low:
+          type: ["number", "null"]
+        close:
+          type: ["number", "null"]
+        volume:
+          type: ["number", "null"]
+      required:
+        - date
+
+    EvidencePost:
+      type: object
+      properties:
+        post_id:
+          type: string
+        title:
+          type: string
+        sentiment:
+          type: string
+        score:
+          type: ["number", "null"]
+        num_comments:
+          type: ["number", "null"]
+        date_utc:
+          type: ["string", "null"]
+        url:
+          type: ["string", "null"]
+        flair:
+          type: ["string", "null"]
+        classification_method:
+          type: ["string", "null"]
+      required:
+        - post_id
+        - title
+        - sentiment
+
+    SentimentBreakdown:
+      type: object
+      properties:
+        positive:
+          type: number
+        negative:
+          type: number
+        neutral:
+          type: number
+        positive_pct:
+          type: number
+        negative_pct:
+          type: number
+        neutral_pct:
+          type: number
+        total:
+          type: number
+      required:
+        - positive
+        - negative
+        - neutral
+        - positive_pct
+        - negative_pct
+        - neutral_pct
+        - total
+
+    StockInfo:
+      type: object
+      properties:
+        ticker:
+          type: string
+        name:
+          type: string
+        sector:
+          type: ["string", "null"]
+        industry:
+          type: ["string", "null"]
+        exchange:
+          type: ["string", "null"]
+        current_price:
+          type: ["number", "null"]
+        previous_close:
+          type: ["number", "null"]
+        price_change:
+          type: ["number", "null"]
+        price_change_pct:
+          type: ["number", "null"]
+        open:
+          type: ["number", "null"]
+        day_high:
+          type: ["number", "null"]
+        day_low:
+          type: ["number", "null"]
+        volume:
+          type: ["number", "null"]
+        avg_volume:
+          type: ["number", "null"]
+        market_cap:
+          type: ["number", "null"]
+        week_52_high:
+          type: ["number", "null"]
+        week_52_low:
+          type: ["number", "null"]
+        pe_ratio:
+          type: ["number", "null"]
+        eps:
+          type: ["number", "null"]
+        dividend_yield:
+          type: ["number", "null"]
+        description:
+          type: ["string", "null"]
+      required:
+        - ticker
+        - name
+
+    StockAnalysis:
+      type: object
+      properties:
+        ticker:
+          type: string
+        prediction:
+          type: string
+          description: "BULLISH, BEARISH, or NEUTRAL"
+        confidence_score:
+          type: number
+          description: "0-100 score indicating prediction confidence"
+        prediction_reason:
+          type: string
+        sentiment:
+          $ref: "#/components/schemas/SentimentBreakdown"
+        stock_info:
+          $ref: "#/components/schemas/StockInfo"
+        price_history:
+          type: array
+          items:
+            $ref: "#/components/schemas/PricePoint"
+        evidence_posts:
+          type: array
+          items:
+            $ref: "#/components/schemas/EvidencePost"
+        data_source:
+          type: string
+          description: "wsb_data when the ticker appears in the labeled dataset, otherwise no_data"
+        mentions_found:
+          type: number
+      required:
+        - ticker
+        - prediction
+        - confidence_score
+        - prediction_reason
+        - sentiment
+        - stock_info
+        - price_history
+        - evidence_posts
+        - data_source
+        - mentions_found
+
+    TrendingStock:
+      type: object
+      properties:
+        ticker:
+          type: string
+        mention_count:
+          type: number
+        dominant_sentiment:
+          type: string
+        positive_pct:
+          type: number
+        negative_pct:
+          type: number
+        neutral_pct:
+          type: number
+        current_price:
+          type: ["number", "null"]
+        price_change_pct:
+          type: ["number", "null"]
+      required:
+        - ticker
+        - mention_count
+        - dominant_sentiment
+
+    PreloadedTicker:
+      type: object
+      properties:
+        ticker:
+          type: string
+        name:
+          type: string
+        current_price:
+          type: ["number", "null"]
+        price_change_pct:
+          type: ["number", "null"]
+        sector:
+          type: ["string", "null"]
+      required:
+        - ticker
+        - name
+
+    SentimentSummary:
+      type: object
+      properties:
+        positive:
+          type: number
+        negative:
+          type: number
+        neutral:
+          type: number
+        positive_pct:
+          type: number
+        negative_pct:
+          type: number
+        neutral_pct:
+          type: number
+        total:
+          type: number
+        last_updated:
+          type: string
+      required:
+        - positive
+        - negative
+        - neutral
+        - positive_pct
+        - negative_pct
+        - neutral_pct
+        - total
+        - last_updated

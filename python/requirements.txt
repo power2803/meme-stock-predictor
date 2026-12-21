@@ -1,0 +1,8 @@
+pandas>=2.0
+numpy>=1.26
+yfinance>=0.2.40
+# only needed to re-label posts with an LLM (classifier); bring your own key
+openai>=1.40
+tqdm>=4.66
+# tests
+pytest>=8.0

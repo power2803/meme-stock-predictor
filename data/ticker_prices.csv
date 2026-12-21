@@ -1,0 +1,26 @@
+ticker,name,current_price,price_change_pct,market_cap,week_52_high,week_52_low,sector
+LULU,lululemon athletica inc.,121.36,3.24,13780903936.0,262.16,109.36,Consumer Cyclical
+SPCE,"Virgin Galactic Holdings, Inc.",4.59,11.41,479434592.0,8.9,2.13,Industrials
+LUNR,"Intuitive Machines, Inc.",27.47,-7.62,4407624704.0,46.75,7.78,Industrials
+HUT,Hut 8 Corp.,112.65,-5.81,12683726848.0,140.8,15.26,Financial Services
+SPX,SPX,0.0,0.0,,0.05,0.045,Unknown
+TKO,"TKO Group Holdings, Inc.",204.44,0.9,39073857536.0,226.94,152.29,Communication Services
+AVGO,Broadcom Inc.,392.16,-1.12,1856747470848.0,495.0,241.4,Technology
+MU,"Micron Technology, Inc.",935.89,-1.41,1055434997760.0,1089.29,103.38,Technology
+USAR,"USA Rare Earth, Inc.",20.9,-5.9,5113377792.0,43.98,9.32,Basic Materials
+BX,Blackstone Inc.,120.29,5.34,147025903616.0,190.09,101.73,Financial Services
+MRVL,"Marvell Technology, Inc.",266.88,-7.61,233466626048.0,324.2,61.44,Technology
+OKLO,Oklo Inc.,56.48,-4.17,9827011584.0,193.84,44.88,Utilities
+LASE,Laser Photonics Corporation,2.51,-23.48,96806344.0,6.77,0.38,Industrials
+META,"Meta Platforms, Inc.",584.59,-0.14,1483936890880.0,796.25,520.26,Communication Services
+ASTS,"AST SpaceMobile, Inc.",88.71,-3.64,34430529536.0,133.86,34.21,Technology
+IOT,Samsara Inc.,33.62,-1.29,19590711296.0,47.47,23.38,Technology
+PURR,Hyperliquid Strategies Inc.,8.25,-7.51,1191692416.0,11.62,3.01,Financial Services
+RCAT,"Red Cat Holdings, Inc.",11.49,-7.74,1749450112.0,18.78,5.77,Industrials
+NOW,"ServiceNow, Inc.",106.97,-6.32,110319017984.0,211.478,81.24,Technology
+NBIS,Nebius Group N.V.,220.12,0.97,55888068608.0,278.84,43.89,Communication Services
+APPS,"Digital Turbine, Inc.",9.85,5.35,1188520448.0,10.395,2.74,Technology
+BB,BlackBerry Limited,8.84,-4.84,5180782592.0,10.93,3.12,Technology
+HIMX,"Himax Technologies, Inc.",18.27,-10.13,3186761728.0,25.09,6.85,Technology
+LITE,Lumentum Holdings Inc.,821.76,-8.22,63932928000.0,1085.68,80.39,Technology
+SPCX,Space Exploration Technologies Corp.,135.0,0.0,1765241913344.0,135.0,135.0,Industrials
