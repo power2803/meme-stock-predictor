@@ -2,8 +2,6 @@
 
 Type a ticker, get a **bullish / bearish / neutral** read based on what r/wallstreetbets was saying about it, next to a live price chart and the actual Reddit posts behind the call.
 
-**[Live demo](https://meme-stock-predictor--power28.replit.app/)**
-
 <img width="1470" alt="Meme Stock Predictor screenshot" src="https://github.com/user-attachments/assets/fa8b32ca-08e5-4bed-8c36-d75c3787eba8" />
 
 ## How it works
@@ -36,8 +34,8 @@ If a ticker doesn't appear in the dataset, the app says so and returns NEUTRAL w
 Requires Node 22+.
 
 ```bash
-git clone https://github.com/power2803/Meme-Stock-Predicitor
-cd Meme-Stock-Predicitor
+git clone https://github.com/power2803/meme-stock-predictor
+cd meme-stock-predictor
 npm install
 npm run dev          # API on :8080, web app on http://localhost:5173
 ```
